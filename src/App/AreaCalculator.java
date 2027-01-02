@@ -2,7 +2,7 @@ package App;
 
 /**
  * Reusable area (and surface area) calculations.
- * All dimensions must be finite and greater than zero, in the same unit.
+ * All dimensions must be greater than zero and at most 20, in the same unit.
  */
 public final class AreaCalculator {
 
@@ -86,10 +86,7 @@ public final class AreaCalculator {
     }
 
     private static void check(double... values) {
-        for (double v : values) {
-            if (!Double.isFinite(v) || v <= 0) {
-                throw new IllegalArgumentException("Dimensions must be positive numbers: " + v);
-            }
-        }
+        DimensionValidator.validate(values);
     }
 }
+
